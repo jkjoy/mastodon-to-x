@@ -1,0 +1,8 @@
+.DS_Store
+.env
+state.json
+state.json.tmp
+.venv/
+__pycache__/
+*.py[cod]
+.mimosa/
