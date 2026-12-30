@@ -1,0 +1,31 @@
+{
+  // Cloudflare Workers 配置 · Mastodon → X 转发
+  // 部署前先执行 `wrangler kv namespace create STATE`，把返回的 id 替换到下面
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mastodon-to-x",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "kv_namespaces": [
+    {
+      "binding": "STATE",
+      "id": "00000000000000000000000000000000"
+    }
+  ],
+  "triggers": {
+    "crons": ["*/2 * * * *"]
+  },
+  "vars": {
+    "MASTODON_BASE": "https://mastodon.social",
+    "MASTODON_ACCOUNT": "yourname",
+    "INCLUDE_LINK": "true",
+    "ALLOW_UNLISTED": "false",
+    "ALLOW_SENSITIVE": "false",
+    "ALLOW_CW": "false",
+    "SKIP_MEDIA": "false",
+    "SKIP_REPLIES": "true",
+    "SKIP_TAGS": "no-x,nobot"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

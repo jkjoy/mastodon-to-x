@@ -1,0 +1,10 @@
+# 本地开发用：`wrangler dev` 会读取 .dev.vars，不要提交到仓库
+MASTODON_BASE=https://mastodon.social
+MASTODON_ACCOUNT=yourname
+MASTODON_TOKEN=
+X_API_KEY=
+X_API_SECRET=
+X_ACCESS_TOKEN=
+X_ACCESS_SECRET=
+# 可选：调用 POST /run 和 GET /state 的 Bearer token，不设置则两个接口都返回 404
+MANUAL_TOKEN=
